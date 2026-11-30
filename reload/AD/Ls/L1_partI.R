@@ -167,3 +167,78 @@ nPosicoesCA <- 5      # 5 espaços entre as 5 crianças já sentadas
 nPosicoesCB <- 6 - 2  # 6 espaços entre as 6 crianças já sentadas, menos ao lado de CA
 
 ans <- nPosicoesOutrasCriancas * nPosicoesCA * nPosicoesCB; print (ans)
+
+
+# 16
+#quantos anagramas: TÁRTARA, assumindo Á = A; 
+#3A; 2R; 2T : C(3,7); C(2,4); C(2,2);
+
+ans <- choose(7, 3) * choose(4,2) * choose(2,2); print(ans)
+# OU
+ans <- factorial(7)/(factorial(3)*factorial(2)*factorial(2)); print(ans)
+
+
+# 17
+#URUGUAI, Começando com vogal: 3U; A1; 1I; 1G; 1R
+
+#casos:
+#U _ _ _ _ _ _ : P(6,2,1,1,1)
+c1 <- factorial(6)/(factorial(2)*factorial(1)*factorial(1)*factorial(1)*factorial(1))
+#A _ _ _ _ _ _ : P(6,3,1,1,1)
+c2 <- factorial(6)/(factorial(3)*factorial(1)*factorial(1)*factorial(1)*factorial(1))
+#I _ _ _ _ _ _ : P(6,3,1,1,1)
+c3 <- factorial(6)/(factorial(3)*factorial(1)*factorial(1)*factorial(1)*factorial(1))
+
+ans <- c1 + c2 + c3; print(ans)
+
+
+# 18
+#PIRACICABA, sem AA's: 3A; 2I; 2C; 1P; 1R; 1B
+#para diferentes de A: P(7,2,2,1,1,1)
+#e.g: _P_R_I_I_C_B_C -> 8 espaços para 3 A's -> C(3,8)
+
+ans <- factorial(7)/(factorial(2)*factorial(2)*factorial(1)*factorial(1)*factorial(1)) * choose(8,3)
+print (ans)
+
+
+#19
+#n >= 4
+
+calculaEvento <-function(n)
+{
+  i   <- 2 * factorial(n) * factorial(n)
+  ii  <- factorial(n) * factorial(n)
+  iii <- n * factorial(2*n-1) 
+  iv  <- n * (n-1) * factorial(2*n-2)
+    
+  return (c(i, ii, iii, iv))
+}
+
+n <- 4
+v <- calculaEvento(n)
+print(v)
+
+
+# 20
+pTemRisco_NaoAcusa       <- 0.10
+pTemRisco_Acusa          <- 0.90
+
+pNaoTemRisco_Acusa       <- 0.08
+pNaoTemRisco_NaoAcusa    <- 0.92
+
+pTemRisco                <- 0.02
+pNaoTemRisco             <- 0.98
+
+# a
+# P (TemRisco|Acusa) = ?
+# P (A|B) = P(AInterB) / P(B)
+
+pTemRiscoDadoAcusa <- (pTemRisco*pTemRisco_Acusa)/(pTemRisco*pTemRisco_Acusa + pNaoTemRisco*pNaoTemRisco_Acusa)
+print(pTemRiscoDadoAcusa)
+
+# b 
+# P(NaoTemRisco|NaoAcusa) = ?
+# P (A|B) = P(AInterB) / P(B)
+
+pNaoTemRiscoDadoNaoAcusa <- (pNaoTemRisco*pNaoTemRisco_NaoAcusa)/(pTemRisco*pTemRisco_NaoAcusa + pNaoTemRisco*pNaoTemRisco_NaoAcusa)
+print(pNaoTemRiscoDadoNaoAcusa)
