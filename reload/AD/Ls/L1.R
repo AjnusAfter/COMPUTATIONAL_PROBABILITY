@@ -107,3 +107,63 @@ pNenhumDuplo6 <- 1 - pDuplo6  # 35/36
 pNenhumDuplo6 <- pNenhumDuplo6**24
 
 pPeloMenosUmDuplo6 <- 1 - pNenhumDuplo6; print(pPeloMenosUmDuplo6)
+
+
+# 11
+A = 30
+# "pelo menos um" = 1 - oposto; oposto = aniversário em datas diferentes:
+# 365/365 * 364/365 * 363/365 * (...) * 336/365  = 365!/335! * 1/365^30 = 
+# 365!/(335!*365^30)
+oposto <- prod((336:365) / 365)#  ; print(oposto)
+ans <- 1 - oposto; print (ans)
+
+
+#12
+
+pAutoraOK = 0.8; pCorreioOK = 0.9; pCarteiroOK = 0.9;
+
+# P(A|B) = Pa(InterB) / P(B)
+# P(A) = P(não escreveu)
+# P(B) = P(não chegou)
+pChegou = pAutoraOK * pCorreioOK * pCarteiroOK
+pNaoChegou = 1 - pChegou
+
+ans <- (1-pAutoraOK)/ pNaoChegou; print(ans)
+
+# 13
+
+n = 10; k = 4
+# C(n, k) -> (10)
+#            (4)
+
+ans <- factorial(n)/(factorial(k)*(factorial(n-k))); print(ans)
+
+ 
+# 14
+#k = 6; H = 7; M = 4; M >= 2
+
+#i)
+#casos:
+#2M + 4H -> C(2,4) * C(4,7) -> 6 * 35 -> 210
+c1 <- 6 * 35
+#3M + 3H -> C(3,4) * C(3,3) -> 4 * 35 -> 140
+c2 <- 4 * 35
+#4M + 2H -> C(4,4) * C(2,4) -> 1 * 21-> 21
+c3 <- 21
+
+ans <- c1 + c2 + c3; print(ans)
+ 
+# ii)
+# Todos - (0 mulheres) - 4 casos de (1 mulher)
+# C(6,11) - C(6,7) - 4*C(5,7)
+ans <- choose(11,6) - choose(7,6) - 4*choose(7,5); print (ans)
+
+
+# 15
+n <- 7
+#rodas com as outras crianças: 
+nPosicoesOutrasCriancas <- factorial((n-2)-1)
+nPosicoesCA <- 5      # 5 espaços entre as 5 crianças já sentadas
+nPosicoesCB <- 6 - 2  # 6 espaços entre as 6 crianças já sentadas, menos ao lado de CA
+
+ans <- nPosicoesOutrasCriancas * nPosicoesCA * nPosicoesCB; print (ans)
