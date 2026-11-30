@@ -242,3 +242,69 @@ print(pTemRiscoDadoAcusa)
 
 pNaoTemRiscoDadoNaoAcusa <- (pNaoTemRisco*pNaoTemRisco_NaoAcusa)/(pTemRisco*pTemRisco_NaoAcusa + pNaoTemRisco*pNaoTemRisco_NaoAcusa)
 print(pNaoTemRiscoDadoNaoAcusa)
+
+
+# 21
+pExcessiva            <- 0.25
+pNExcessiva           <- 0.75
+
+pExcessiva_Reprovado  <- 0.99
+pExcessiva_Aprovado   <- 0.01
+
+pNExcessiva_Reprovado <- 0.17
+pNExcessiva_Aprovado  <- 0.83
+
+# P(Excessiva|Reprovado) = ?
+# P(A|B) = P(AInterB) / P(B)
+
+pExcessivaDadoReprovado <- (pExcessiva*pExcessiva_Reprovado)/(pExcessiva*pExcessiva_Reprovado + pNExcessiva*pNExcessiva_Reprovado)
+print(pExcessivaDadoReprovado)
+
+
+# 22
+# CORAGEM: swap all
+# Permutação caótica
+
+somatorio <- 0
+for (i in 0:7)
+{
+  somatorio <- somatorio + ((-1)**i)/factorial(i)
+}
+
+D7 <- factorial(7) * somatorio; print(D7)
+
+
+# 23
+# CORAGEM: só C e O permanecem
+# Permutação caótica
+
+somatorio <- 0
+for (i in 0:5)
+{
+  somatorio <- somatorio + ((-1)**i)/factorial(i)
+}
+
+D5 <- factorial(5) * somatorio; print(D5)
+
+
+# 24
+# CORAGEM: só 2 letras à escolha permanecem
+# Permutação caótica
+
+somatorio <- 0
+for (i in 0:5)
+{
+  somatorio <- somatorio + ((-1)**i)/factorial(i)
+}
+
+D5  <- factorial(5) * somatorio; print(D5)
+C27 <- choose(7,2)
+
+ans <- C27 * D5; print (ans)
+
+
+# 25
+n = 6; bloco = 3
+novo.n <- n - bloco + 1
+
+ans <- factorial(novo.n-1) * factorial(bloco); print(ans)
