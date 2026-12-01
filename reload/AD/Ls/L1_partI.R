@@ -308,3 +308,39 @@ n = 6; bloco = 3
 novo.n <- n - bloco + 1
 
 ans <- factorial(novo.n-1) * factorial(bloco); print(ans)
+
+factorial(4)*factorial(5)*factorial(4)
+
+
+# 26
+n <- 7
+# todas as crianças:
+todas <- factorial(n-1)
+# CA junto de CB
+blocoAB <- factorial ((n-2+1)-1)
+# [AB] | [BA]
+permutaAB <- factorial(2)
+
+ans <- todas - (blocoAB*permutaAB); print(ans)
+
+
+# 27
+n <- 5
+
+# a
+choose(5,3)
+
+# b
+choose(5,2)
+
+
+# 28
+choose(20,18)
+choose(20,2)
+
+
+# 29
+n <- 3; p <- 6
+# Combinação Completa (com repetição)
+# CR(n,p) = C(n+p-1, p)
+choose(n+p-1, p)
