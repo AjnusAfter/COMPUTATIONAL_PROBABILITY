@@ -41,20 +41,18 @@ for (i in 1:10)
 
 # B
 
-U <- runif(nSamples)
-
+forca        <- runif(nSamples/3, limites.inf[1], limites.sup[1])
+agilidade    <- runif(nSamples/3, limites.inf[2], limites.sup[2])
+inteligencia <- runif(nSamples/3, limites.inf[3], limites.sup[3])
+  
 cat("------------------\n")
+
 for (i in 1:10)
-{
-  forca        <- limites.inf[1] + U[i]    * (limites.sup[1]-limites.inf[1])
-  agilidade    <- limites.inf[2] + U[i+10] * (limites.sup[2]-limites.inf[2])
-  inteligencia <- limites.inf[3] + U[i+20] * (limites.sup[3]-limites.inf[3])
-  
-  
+{  
   cat(sprintf("Personagem %d:\n", i))
-  cat(sprintf("Força: %.1f\n", forca))
-  cat(sprintf("Agilidade: %.1f\n", agilidade))
-  cat(sprintf("Inteligência: %.1f\n", inteligencia))
+  cat(sprintf("Força: %.1f\n", forca[i]))
+  cat(sprintf("Agilidade: %.1f\n", agilidade[i]))
+  cat(sprintf("Inteligência: %.1f\n", inteligencia[i]))
   cat("------------------\n")
 }
 
